@@ -1,0 +1,8 @@
+aws --endpoint-url=http://localhost:4566 sqs create-queue --queue-name user-created-event
+aws --endpoint-url=http://localhost:4566 sqs create-queue --queue-name payment-processed-event
+aws --endpoint-url=http://localhost:4566 sqs create-queue --queue-name payment-processed-catalog
+
+aws --endpoint-url=http://localhost:4566 lambda create-function --function-name notifications-function --runtime nodejs20.x --handler index.handler --role arn:aws:iam::000000000000:role/lambda-role --zip-file fileb://function.zip
+
+aws --endpoint-url=http://localhost:4566 lambda create-event-source-mapping --function-name notifications-function --event-source-arn arn:aws:sqs:us-east-1:000000000000:user-created-event
+aws --endpoint-url=http://localhost:4566 lambda create-event-source-mapping --function-name notifications-function --event-source-arn arn:aws:sqs:us-east-1:000000000000:payment-processed-event
